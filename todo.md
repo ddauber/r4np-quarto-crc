@@ -72,8 +72,14 @@ working, so search engines pass their ranking on to the new pages.
   `03_setting_up_r_rstudio.qmd` for Positron, item 2), add the old path to
   the chapter's `aliases:` so Quarto creates a redirect page. Otherwise
   links from search results and other sites break.
-- [ ] Don't publish from `main` until the second edition is ready to go live,
-  or accept that r4np.com shows work in progress.
+- [x] Automatic publishing set up (21 Dec 2026): every push to `main` renders
+  the book and publishes it to <https://r4np.com>
+  (`.github/workflows/publish.yml`). R is not installed on GitHub; Quarto
+  reuses the stored R output in `_freeze/`. So **render a changed chapter
+  locally and commit its `_freeze/` files with it**, or the run fails.
+- [ ] Because `main` is now live, do larger second-edition work on separate
+  branches (e.g. `2e/tidycomp`) and merge into `main` only when a chapter is
+  ready to be public.
 - [ ] Keep Google Search Console (or similar) on r4np.com to check indexing
   after the switch.
 
