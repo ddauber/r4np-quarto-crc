@@ -1,0 +1,37 @@
+# Render the book and publish it to GitHub Pages (r4np.com) on every push to main.
+#
+# R is not installed here. The book uses `freeze: auto`, so the R output of each
+# chapter is stored in `_freeze/` and Quarto reuses it. This means:
+#   - Render a chapter locally (in Positron/RStudio or with `quarto render`)
+#     after changing its code or text, and commit the updated `_freeze/` folder
+#     together with the chapter.
+#   - If a chapter was changed but not rendered locally, Quarto would try to run
+#     its R code here, and this workflow fails (R is not available).
+
+on:
+  push:
+    branches: main
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+name: Render and publish
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push the rendered site to the gh-pages branch
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9 # same as local; update when you update Quarto locally
+
+      - name: Render and publish to GitHub Pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

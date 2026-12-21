@@ -1,5 +1,7 @@
 project:
   type: book
+  render:
+    - "*.qmd" # only the book's chapters; keeps todo.md off the website
   
 execute:
   freeze: auto
