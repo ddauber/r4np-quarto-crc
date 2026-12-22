@@ -1,0 +1,55 @@
+Package: r4npbook
+Title: R for Non-Programmers (book source)
+Version: 2.0.0.9000
+Authors@R:
+    person("Daniel", "Dauber", role = c("aut", "cre"))
+Description: Not an R package. This file lists the R packages needed to
+    render the book, so GitHub Actions can install them before rendering
+    (see .github/workflows/publish.yml). Add a package here when a chapter
+    starts using it.
+License: All rights reserved
+Depends:
+    R (>= 4.1.0)
+Imports:
+    broom,
+    car,
+    correlation,
+    effectsize,
+    exact2x2,
+    ggdist,
+    ggforce,
+    ggmosaic2,
+    ggraph,
+    ggridges,
+    glue,
+    gt,
+    igraph,
+    infer,
+    janitor,
+    knitr,
+    lavaan,
+    lubridate,
+    MASS,
+    modelr,
+    naniar,
+    parameters,
+    patchwork,
+    performance,
+    psych,
+    purrr,
+    pwr,
+    r4np,
+    randomNames,
+    rmarkdown,
+    rstatix,
+    see,
+    simputation,
+    skimr,
+    tidytext,
+    tidyverse,
+    wesanderson,
+    wordcloud,
+    xfun
+Remotes:
+    ddauber/r4np
+Encoding: UTF-8
