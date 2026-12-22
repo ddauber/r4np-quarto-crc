@@ -74,9 +74,13 @@ working, so search engines pass their ranking on to the new pages.
   links from search results and other sites break.
 - [x] Automatic publishing set up (21 Dec 2026): every push to `main` renders
   the book and publishes it to <https://r4np.com>
-  (`.github/workflows/publish.yml`). R is not installed on GitHub; Quarto
-  reuses the stored R output in `_freeze/`. So **render a changed chapter
-  locally and commit its `_freeze/` files with it**, or the run fails.
+  (`.github/workflows/publish.yml`). Set up like R for Data Science: GitHub
+  installs R and the packages listed in `DESCRIPTION` (22 Dec 2026), and
+  `freeze: auto` reuses the stored output in `_freeze/` for chapters
+  rendered locally. Chapters changed but not rendered locally are run on
+  GitHub. **Add a package to `DESCRIPTION` when a chapter starts using it.**
+  GitHub installs the newest versions (e.g. r4np from GitHub `ddauber/r4np`),
+  which can differ from the local ones.
 - [ ] Because `main` is now live, do larger second-edition work on separate
   branches (e.g. `2e/tidycomp`) and merge into `main` only when a chapter is
   ready to be public.
